@@ -1,2 +1,38 @@
-# IGLUXE
-PERSONNALISATION DE BIJOUX
+# IGLUXE — Le marché de Cotonou en ligne
+
+IGLUXE est un prototype de marketplace locale pour découvrir des produits du marché, des boutiques, des véhicules et des services à Cotonou, au Bénin. Les prix sont affichés en francs CFA (FCFA).
+
+## Lancer le site en local
+
+```bash
+npm install
+npm start
+```
+
+Ouvrez ensuite [http://localhost:3000](http://localhost:3000). Le serveur Express sert la page d’accueil et les images locales.
+
+## Déploiement sur un hébergement Node.js
+
+Le dépôt est `wlfdarren-cmyk/IGLUXE`, branche `main`. Dans le panneau de l’hébergeur, créez une application Node.js reliée à ce dépôt et configurez :
+
+- **Version Node.js** : 18 ou supérieure.
+- **Commande d’installation** : `npm ci`.
+- **Commande de démarrage** : `npm start`.
+- **Port** : laissez l’hébergeur fournir la variable `PORT`.
+- **Domaine personnalisé** : ajoutez `pasdor.fr` dans les réglages de domaine de l’hébergeur, puis appliquez les enregistrements DNS qu’il indique. Activez HTTPS dans son panneau.
+
+Les étapes et les enregistrements DNS varient selon l’hébergeur. Ne partagez jamais votre mot de passe, clé privée ou token de déploiement.
+
+## Fonctionnalités du prototype
+
+- Recherche, filtres par catégorie et tri par prix.
+- Favoris enregistrés dans le navigateur.
+- Panier temporaire pour les produits de marché, avec total indicatif.
+- Fenêtre de messagerie interactive à titre de démonstration.
+- Mise en page adaptée aux téléphones et aux ordinateurs.
+
+## Limites importantes
+
+Les annonces, prix, vendeurs et conversations sont fictifs. Le panier n’est pas enregistré, les messages ne sont pas envoyés et il n’y a ni compte, ni vérification d’identité, ni avis, ni commande, ni paiement, ni livraison. Aucune protection des acheteurs n’est en place : n’effectuez aucune transaction sur cette version.
+
+Les routes Express de démonstration pour les commandes et les webhooks PayPal ne sont pas reliées à la vitrine et ne constituent pas un système de paiement prêt pour la production. Une mise en service réelle nécessitera notamment une authentification, une messagerie côté serveur, la modération, la vérification des vendeurs et une solution de paiement adaptée au Bénin.

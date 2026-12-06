@@ -8,6 +8,7 @@ app.use(cors());
 
 // capture raw body for webhook verification
 app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
@@ -112,7 +113,7 @@ app.get('/api/webhooks', (req, res) => {
   }
 });
 
-app.get('/', (req, res) => res.send('IGLUXE orders API'));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`IGLUXE server listening on ${PORT}`));
